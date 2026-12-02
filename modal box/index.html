@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modal + EventEmitter</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Порядок важен: сначала эмиттер, потом компонент, потом приложение -->
+  <script src="event-emitter.js" defer></script>
+  <script src="modal.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <h1 class="page__title">Modal + EventEmitter</h1>
+    <p class="page__lead">
+      Кнопки і модальне вікно нічого не знають одне про одного:
+      вони спілкуються тільки через події.
+    </p>
+
+    <div class="actions">
+      <button class="btn" data-modal-open
+              data-title="Про проєкт"
+              data-text="Кнопка лише надсилає подію modal:open. Саме вікно підписане на цю подію й відкривається само.">
+        Відкрити модалку
+      </button>
+      <button class="btn btn--ghost" data-modal-open
+              data-title="Привіт!"
+              data-text="Та сама модалка, але інший вміст: дані приїжджають разом із подією.">
+        Інший вміст
+      </button>
+    </div>
+
+    <section class="log-panel">
+      <h2 class="log-panel__title">Журнал подій</h2>
+      <ul id="log" class="log" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <dialog id="modal" class="modal" aria-labelledby="modal-title">
+    <div class="modal__box">
+      <header class="modal__header">
+        <h2 id="modal-title" class="modal__title"></h2>
+        <button class="modal__x" data-modal-close aria-label="Закрити">&times;</button>
+      </header>
+      <p class="modal__text"></p>
+      <button class="btn" data-modal-close>Закрити</button>
+    </div>
+  </dialog>
+</body>
+</html>

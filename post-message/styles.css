@@ -1,0 +1,262 @@
+:root {
+  --bg: #f1f3f9;
+  --surface: #ffffff;
+  --text: #1a1d2e;
+  --muted: #6b7190;
+  --border: #e2e6f1;
+  --accent: #4f46e5;
+  --accent-text: #ffffff;
+  --ok: #16a34a;
+  --warn: #d97706;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1120;
+    --surface: #171b30;
+    --text: #eceffa;
+    --muted: #9aa1c2;
+    --border: #2a2f4d;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+code {
+  padding: 1px 6px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  background: var(--border);
+  border-radius: 6px;
+}
+
+/* ---------- Сторінка і сітка ---------- */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(20px, 5vw, 48px) 20px;
+}
+
+.page__title {
+  margin: 0 0 6px;
+  font-size: clamp(26px, 5vw, 38px);
+  line-height: 1.15;
+}
+
+.page__lead {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.panel,
+.child__card {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.subtitle {
+  margin: 20px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Статус ---------- */
+.badge {
+  padding: 3px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  background: var(--bg);
+  border-radius: 999px;
+}
+
+.badge[data-state="waiting"] {
+  color: var(--warn);
+}
+
+.badge[data-state="connected"] {
+  color: var(--ok);
+}
+
+.badge[data-state]::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+/* ---------- Форми і кнопки ---------- */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.label {
+  color: var(--muted);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--accent);
+}
+
+.btn {
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: filter 0.2s, background 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn--ghost {
+  color: var(--accent);
+  background: transparent;
+}
+
+.btn:disabled,
+.input:disabled,
+.swatch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible,
+.swatch:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.swatches {
+  display: flex;
+  gap: 8px;
+}
+
+.swatch {
+  width: 32px;
+  height: 32px;
+  background: var(--c);
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--border);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.swatch:hover:not(:disabled) {
+  transform: scale(1.12);
+}
+
+.error {
+  min-height: 20px;
+  margin: 6px 0 0;
+  color: #e5322d;
+  font-size: 13px;
+}
+
+/* ---------- Журнал ---------- */
+.log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.log:empty::before {
+  content: "Повідомлень поки немає";
+  color: var(--muted);
+}
+
+.log__item {
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--border);
+  overflow-wrap: anywhere;
+}
+
+.log__item[data-dir="out"] {
+  color: var(--accent);
+}
+
+.log__item[data-dir="ignored"] {
+  color: var(--warn);
+}
+
+/* ---------- Iframe ---------- */
+.frame {
+  display: block;
+  width: 100%;
+  height: 440px;
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+}
+
+/* Сторінка всередині iframe: без зовнішніх відступів */
+body.child {
+  padding: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

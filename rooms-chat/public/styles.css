@@ -1,0 +1,332 @@
+:root {
+  --bg: #f1f3f9;
+  --surface: #ffffff;
+  --text: #1a1d2e;
+  --muted: #6b7190;
+  --border: #e2e6f1;
+  --accent: #4f46e5;
+  --accent-text: #ffffff;
+  --own: #4f46e5;
+  --other: #eef0f8;
+  --online: #22c55e;
+  --offline: #ef4444;
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1120;
+    --surface: #171b30;
+    --text: #eceffa;
+    --muted: #9aa1c2;
+    --border: #2a2f4d;
+    --accent: #7c75ff;
+    --other: #222744;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.app {
+  display: flex;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-inline: 1px solid var(--border);
+}
+
+/* ---------- Сайдбар ---------- */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 280px;
+  padding: 20px 16px;
+  border-right: 1px solid var(--border);
+}
+
+.sidebar__title {
+  margin: 0;
+  font-size: 22px;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.connection::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.connection[data-state="online"]::before {
+  background: var(--online);
+}
+
+.connection[data-state="offline"]::before {
+  background: var(--offline);
+}
+
+.create,
+.composer {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--accent);
+}
+
+.input:disabled {
+  opacity: 0.5;
+}
+
+.btn {
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible,
+.room:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Список кімнат ---------- */
+.rooms {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.room {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.room:hover {
+  background: var(--bg);
+}
+
+.room--active {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  font-weight: 600;
+}
+
+.room__count {
+  min-width: 24px;
+  padding: 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  background: var(--bg);
+  border-radius: 999px;
+}
+
+.rooms__empty {
+  padding: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Чат ---------- */
+.chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat__header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chat__title {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.users {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.users:empty {
+  display: none;
+}
+
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  font-size: 13px;
+  background: var(--bg);
+  border-radius: 999px;
+}
+
+.user-chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--online);
+}
+
+.messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.messages__hint {
+  margin: auto;
+  color: var(--muted);
+  text-align: center;
+}
+
+.msg {
+  align-self: flex-start;
+  max-width: min(75%, 520px);
+  padding: 8px 14px;
+  background: var(--other);
+  border-radius: var(--radius) var(--radius) var(--radius) 4px;
+  animation: pop 0.2s ease both;
+}
+
+.msg--own {
+  align-self: flex-end;
+  color: #fff;
+  background: var(--own);
+  border-radius: var(--radius) var(--radius) 4px var(--radius);
+}
+
+.msg__head {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.msg__author {
+  font-weight: 700;
+}
+
+.msg__text {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.typing {
+  min-height: 22px;
+  padding: 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.error {
+  min-height: 20px;
+  padding: 0 20px;
+  color: var(--offline);
+  font-size: 13px;
+}
+
+.composer {
+  padding: 12px 20px 20px;
+}
+
+/* ---------- Мобільна версія ---------- */
+@media (max-width: 720px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    max-height: 38vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

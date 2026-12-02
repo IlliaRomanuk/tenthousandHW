@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storage Sync</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💾</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script src="store.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <h1 class="page__title">Storage Sync</h1>
+    <p class="page__lead">
+      Відкрийте цю сторінку у двох вікнах поруч. Зміни в одному вікні одразу
+      з'являються в іншому через <code>localStorage</code> і подію <code>storage</code>.
+    </p>
+    <p class="meta">
+      Це вікно: <strong id="windowId"></strong> ·
+      <span id="syncInfo">змін з інших вікон ще не було</span>
+    </p>
+    <p id="error" class="error" role="alert"></p>
+
+    <div class="layout">
+      <section class="panel">
+        <h2 class="panel__title">Спільний список справ</h2>
+        <form id="todoForm" class="row">
+          <input id="todoInput" class="input" placeholder="Нова справа" maxlength="200" autocomplete="off" aria-label="Нова справа">
+          <button class="btn">Додати</button>
+        </form>
+        <ul id="todoList" class="todos"></ul>
+        <div class="row row--between">
+          <span id="todoCount" class="muted"></span>
+          <button id="clearDone" class="btn btn--ghost">Прибрати виконані</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__title">Тема</h2>
+        <div id="themeButtons" class="segmented" role="group" aria-label="Тема">
+          <button data-theme-value="auto" aria-pressed="false">Авто</button>
+          <button data-theme-value="light" aria-pressed="false">Світла</button>
+          <button data-theme-value="dark" aria-pressed="false">Темна</button>
+        </div>
+
+        <h2 class="panel__title panel__title--spaced">Спільна нотатка</h2>
+        <textarea id="note" class="input input--area" rows="5" placeholder="Пишіть тут, друге вікно бачить текст одразу" aria-label="Спільна нотатка"></textarea>
+      </section>
+    </div>
+
+    <section class="panel panel--wide">
+      <h2 class="panel__title">Журнал синхронізації</h2>
+      <ul id="log" class="log" aria-live="polite"></ul>
+    </section>
+  </main>
+</body>
+</html>

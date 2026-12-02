@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iframe</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="bridge.js" defer></script>
+  <script src="child.js" defer></script>
+</head>
+<body class="child">
+  <div class="child__card">
+    <header class="panel__header">
+      <h2 class="panel__title">Вміст iframe</h2>
+      <span id="status" class="badge" data-state="waiting">Підключення...</span>
+    </header>
+
+    <form id="messageForm" class="row">
+      <input id="messageInput" class="input" placeholder="Повідомлення для батьківського вікна" autocomplete="off" aria-label="Повідомлення для батьківського вікна" disabled>
+      <button id="sendBtn" class="btn" disabled>Надіслати</button>
+    </form>
+    <p id="error" class="error" role="alert"></p>
+
+    <h3 class="subtitle">Журнал</h3>
+    <ul id="log" class="log" aria-live="polite"></ul>
+  </div>
+</body>
+</html>

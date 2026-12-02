@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iframe ↔ Parent (postMessage)</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="bridge.js" defer></script>
+  <script src="parent.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <h1 class="page__title">Iframe ↔ Parent</h1>
+    <p class="page__lead">
+      Два вікна з різними документами обмінюються даними тільки через
+      <code>postMessage</code>: напряму читати чужі змінні браузер не дозволяє.
+    </p>
+
+    <div class="layout">
+      <section class="panel">
+        <header class="panel__header">
+          <h2 class="panel__title">Батьківське вікно</h2>
+          <span id="status" class="badge" data-state="waiting">Очікуємо iframe...</span>
+        </header>
+
+        <form id="messageForm" class="row">
+          <input id="messageInput" class="input" placeholder="Повідомлення для iframe" autocomplete="off" aria-label="Повідомлення для iframe" disabled>
+          <button id="sendBtn" class="btn" disabled>Надіслати</button>
+        </form>
+        <p id="error" class="error" role="alert"></p>
+
+        <div class="row">
+          <span class="label">Колір iframe:</span>
+          <div id="swatches" class="swatches">
+            <button class="swatch" data-color="#4f46e5" style="--c:#4f46e5" aria-label="Індиго" disabled></button>
+            <button class="swatch" data-color="#e5322d" style="--c:#e5322d" aria-label="Червоний" disabled></button>
+            <button class="swatch" data-color="#16a34a" style="--c:#16a34a" aria-label="Зелений" disabled></button>
+            <button class="swatch" data-color="#ea8a00" style="--c:#ea8a00" aria-label="Помаранчевий" disabled></button>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="badBtn" class="btn btn--ghost" disabled>Надіслати некоректне повідомлення</button>
+        </div>
+
+        <h3 class="subtitle">Журнал</h3>
+        <ul id="log" class="log" aria-live="polite"></ul>
+      </section>
+
+      <section class="panel">
+        <header class="panel__header">
+          <h2 class="panel__title">Iframe</h2>
+          <span class="badge">child.html</span>
+        </header>
+        <iframe id="frame" class="frame" src="child.html" title="Дочірнє вікно"></iframe>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

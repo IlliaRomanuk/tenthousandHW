@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabs Broadcast</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="tab-channel.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <h1 class="page__title">Tabs Broadcast</h1>
+    <p class="page__lead">
+      Відкрийте цю сторінку у кількох вкладках. Вони бачать одна одну, обмінюються
+      повідомленнями і синхронізують колір через <code>BroadcastChannel</code>.
+    </p>
+    <p id="support" class="support" role="alert" hidden>
+      Ваш браузер не підтримує BroadcastChannel.
+    </p>
+
+    <div class="layout">
+      <section class="panel">
+        <header class="panel__header">
+          <h2 class="panel__title">Вкладки</h2>
+          <span id="count" class="badge">1</span>
+        </header>
+
+        <p class="you">Ця вкладка: <strong id="myId"></strong></p>
+        <ul id="tabs" class="chips" aria-label="Відкриті вкладки"></ul>
+
+        <h3 class="subtitle">Колір усіх вкладок</h3>
+        <div class="swatches">
+          <button class="swatch" data-color="#4f46e5" style="--c:#4f46e5" aria-label="Індиго"></button>
+          <button class="swatch" data-color="#e5322d" style="--c:#e5322d" aria-label="Червоний"></button>
+          <button class="swatch" data-color="#16a34a" style="--c:#16a34a" aria-label="Зелений"></button>
+          <button class="swatch" data-color="#ea8a00" style="--c:#ea8a00" aria-label="Помаранчевий"></button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <header class="panel__header">
+          <h2 class="panel__title">Чат між вкладками</h2>
+        </header>
+
+        <ul id="feed" class="feed" aria-live="polite"></ul>
+
+        <form id="form" class="row">
+          <input id="text" class="input" placeholder="Повідомлення для інших вкладок" maxlength="500" autocomplete="off" aria-label="Повідомлення">
+          <button id="sendBtn" class="btn">Надіслати</button>
+        </form>
+        <p id="error" class="error" role="alert"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rooms Chat</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1 class="sidebar__title">Rooms Chat</h1>
+      <div id="status" class="connection"></div>
+
+      <form id="createForm" class="create">
+        <input id="roomName" class="input" placeholder="Нова кімната" maxlength="30" autocomplete="off" aria-label="Назва нової кімнати">
+        <button class="btn">+</button>
+      </form>
+
+      <ul id="rooms" class="rooms"></ul>
+    </aside>
+
+    <main class="chat">
+      <header class="chat__header">
+        <h2 id="title" class="chat__title">Оберіть кімнату</h2>
+        <div id="users" class="users" aria-label="Користувачі онлайн"></div>
+      </header>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="typing" class="typing" aria-live="polite"></div>
+      <div id="error" class="error" role="alert"></div>
+
+      <form id="form" class="composer">
+        <input id="text" class="input" placeholder="Повідомлення..." autocomplete="off" aria-label="Повідомлення" disabled>
+        <button id="sendBtn" class="btn" disabled>Надіслати</button>
+      </form>
+    </main>
+  </div>
+</body>
+</html>
